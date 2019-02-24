@@ -1,7 +1,7 @@
 `lasso::LoopStatus` holds the state of the game loop that [[lasso::MainLoop|MainLoop]] runs.
 It has the following public member variables:
 
-- `long fps`, which holds the FPS count smoothed by `MainLoop::fps_smoothing`;
+- `int fps`, which holds the FPS count smoothed by `MainLoop::fps_smoothing`;
 - `high_resolution_duration time_frame`, which is how long the last frame took to run
   (`time_curr - time_prev`) and is used to advance `time_simulation_available`;
 - `high_resolution_duration time_total_elapsed`, which accumulates the total elapsed time
