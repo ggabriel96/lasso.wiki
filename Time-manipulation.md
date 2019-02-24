@@ -1,9 +1,9 @@
-The lasso library makes heavy use of the C++ Standard Library and intends
-to be as portable as possible. As a result, time is manipulated through the
-[`std::chrono`](https://en.cppreference.com/w/cpp/chrono) library.
+The lasso library makes heavy use of the C++ Standard Library.
+Hence, time is manipulated through
+[`std::chrono`](https://en.cppreference.com/w/cpp/chrono).
 In particular, its
 [`high_resolution_clock`](https://en.cppreference.com/w/cpp/chrono/high_resolution_clock)
-is heavily used with the following aliases, which will appear throughout this
+is used with the following aliases, which will appear throughout this
 documentation:
 
 ```cpp
