@@ -2,13 +2,19 @@ The lasso library makes heavy use of the C++ Standard Library.
 Hence, time is manipulated through
 [`std::chrono`](https://en.cppreference.com/w/cpp/chrono).
 In particular, its
-[`high_resolution_clock`](https://en.cppreference.com/w/cpp/chrono/high_resolution_clock)
+[`steady_clock`](https://en.cppreference.com/w/cpp/chrono/steady_clock)
 is used with the following aliases, which will appear throughout this
 documentation:
 
 ```cpp
-using high_resolution_clock = std::chrono::high_resolution_clock;
-using hi_res_rep = std::chrono::high_resolution_clock::rep;
-using hi_res_period = std::chrono::high_resolution_clock::period;
-using high_resolution_duration = std::chrono::duration<hi_res_rep, hi_res_period>;
+using clock = std::chrono::steady_clock;
+using duration = std::chrono::duration<clock::rep, clock::period>;
+```
+
+To also guarantee the resolution of the clock is greater (smaller ticks)
+than milliseconds, `lasso.h` contains the following static assert, which you
+might want to comment out if absolutely needed:
+
+```cpp
+static_assert(lasso::clock::period::den > std::milli::den);
 ```
